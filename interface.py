@@ -6,6 +6,7 @@ Depois acesse: http://127.0.0.1:8000
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
 from html import escape
+import os
 
 from app import cadastrar_item, registrar_entrada, registrar_saida, consultar_estoque
 
@@ -130,7 +131,11 @@ class Servidor(BaseHTTPRequestHandler):
         print(f"[MVP] {formato % args}")
 
 
+import os
+
 if __name__ == "__main__":
-    print("MVP disponível em http://127.0.0.1:8000")
-    print("Para encerrar, pressione Ctrl+C.")
-    HTTPServer(("127.0.0.1", 8000), Servidor).serve_forever()
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", 8000))
+
+    print(f"MVP disponível na porta {port}")
+    HTTPServer((host, port), Servidor).serve_forever()
